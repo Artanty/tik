@@ -2,7 +2,7 @@ import { getCustomElement, isRemoteLoaded } from './gui-service'
 import { buildCustomElName } from './gui-utils'
 import { FormHTMLElement, GUI_PLACEHOLDER_TEMPLATE } from "../models/common.model";
 import {
-  Directive, ElementRef, Renderer2, ComponentFactoryResolver, 
+  Directive, ElementRef, Renderer2,
   ViewContainerRef, Input, OnInit, OnDestroy, Injector, TemplateRef,
   ComponentRef, Optional,
   InjectionToken,
@@ -23,7 +23,6 @@ export class GuiDirectiveBody {
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private componentFactoryResolver: ComponentFactoryResolver,
     private viewContainerRef: ViewContainerRef,
     
     private injector: Injector,
@@ -56,8 +55,8 @@ export class GuiDirectiveBody {
   private async replaceWithCustomComponent(customElementName: string): Promise<void> {
     try {
       this.hideElement();
-      const factory = this.componentFactoryResolver.resolveComponentFactory(this.WebComponentWrapperComponent);
-      this.customComponentRef = this.viewContainerRef.createComponent(factory, undefined, this.injector);
+      // v22: ComponentFactoryResolver removed; ViewContainerRef.createComponent takes the component class.
+      this.customComponentRef = this.viewContainerRef.createComponent(this.WebComponentWrapperComponent, { injector: this.injector });
       
       const instance = this.customComponentRef.instance;
       instance.componentName = customElementName;

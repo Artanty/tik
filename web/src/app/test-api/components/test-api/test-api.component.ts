@@ -5,6 +5,7 @@ import { Component } from '@angular/core';
  * Для тестирования аутентификации с помощью кукис
  */
 @Component({
+  standalone: false,
   selector: 'app-test-api',
   // standalone: true,
   // imports: [],

@@ -20,6 +20,7 @@ export class FontInitializerService {
  * COMPONENT
  */
 @Component({
+  standalone: false,
   selector: 'app-lazy',
   template: `
     This is a lazy component with an ngFor:

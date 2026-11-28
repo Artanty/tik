@@ -1,6 +1,6 @@
 {
   "name": "tik",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -10,26 +10,26 @@
   },
   "private": true,
   "dependencies": {
-    "@angular-architects/module-federation": "^17.0.1",
-    "@angular/animations": "17.0.5",
-    "@angular/common": "17.0.5",
-    "@angular/compiler": "17.0.5",
-    "@angular/core": "17.0.5",
-    "@angular/elements": "17.0.5",
-    "@angular/forms": "17.0.5",
-    "@angular/platform-browser": "17.0.5",
-    "@angular/platform-browser-dynamic": "17.0.5",
-    "@angular/router": "17.0.5",
+    "@angular-architects/module-federation": "^22.0.0",
+    "@angular/animations": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/elements": "22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
     "date-fns": "^3.3.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "zone.js": "~0.14.0",
-    "typlib": "^0.0.6"
+    "typlib": "file:../../typlib/dist/typlib"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "17.0.5",
-    "@angular/cli": "~17.0.5",
-    "@angular/compiler-cli": "17.0.5",
+    "@angular-builders/custom-webpack": "^22.0.1",
+    "@angular-devkit/build-angular": "22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@babel/core": "^8.1.4",
     "@types/jasmine": "~4.3.0",
     "dotenv": "^16.4.5",
     "dotenv-webpack": "^8.1.0",
@@ -39,9 +39,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "ngx-build-plus": "^17.0.0",
-    "typescript": "~5.2.0",
-    "webpack": "^5.89.0",
+    "typescript": "~6.0.3",
+    "webpack": "^5.112.2",
     "webpack-cli": "^5.1.4"
   }
 }

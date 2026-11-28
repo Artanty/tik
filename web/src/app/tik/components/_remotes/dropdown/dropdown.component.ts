@@ -58,9 +58,10 @@ export class DropdownComponent {
   }
 
   @HostListener('document:close-other-dropdowns', ['$event'])
-  onCloseOtherDropdowns(event: CustomEvent) {
+  onCloseOtherDropdowns(event: Event) {
+    const detail = (event as CustomEvent).detail;
     // If this dropdown is not the source of the event and is open, close it
-    if (event.detail.source !== this.elementRef.nativeElement && this.isOpen) {
+    if (detail.source !== this.elementRef.nativeElement && this.isOpen) {
       this.isOpen = false;
     }
   }

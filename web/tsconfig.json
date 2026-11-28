@@ -11,17 +11,12 @@
     "esModuleInterop": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
-    "experimentalDecorators": true,
-    "moduleResolution": "node",
+        "experimentalDecorators": true,
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
-    "lib": [
-      "ES2022",
-      "dom"
-    ],
     "typeRoots": [
       "./node_modules/@types"
     ],
@@ -29,10 +24,18 @@
       "node"
     ],
     "paths": {
-      "@assets/*": ["./src/assets/*"],
-      "@shared": ["../../shared/web/src/app/shared/index.ts"],
-      "rxjs": ["../../shared/web/node_modules/rxjs"],
-      "rxjs/*": ["../../shared/web/node_modules/rxjs/*"]
+      "@assets/*": [
+        "./src/assets/*"
+      ],
+      "@shared": [
+        "../../shared/web/src/app/shared/index.ts"
+      ],
+      "rxjs": [
+        "../../shared/web/node_modules/rxjs"
+      ],
+      "rxjs/*": [
+        "../../shared/web/node_modules/rxjs/*"
+      ]
     }
   },
   "include": [

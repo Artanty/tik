@@ -1,5 +1,6 @@
-import { HttpClientModule } from '@angular/common/http';
-import { Inject, NgModule } from '@angular/core';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { zonelessHttpTickInterceptor } from './zoneless-http-tick.interceptor';
+import { Inject, NgModule, provideZonelessChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BehaviorSubject } from 'rxjs';
@@ -35,6 +36,8 @@ export const standaloneAuthConfig: BusEvent = {
     // TestApiModule,
   ],
   providers: [
+    provideZonelessChangeDetection(),
+    { provide: HTTP_INTERCEPTORS, useValue: { intercept: zonelessHttpTickInterceptor }, multi: true },
     { provide: EVENT_BUS, useValue: new BehaviorSubject('') },
     { provide: HOST_NAME, useValue: 'GUI' },
     {

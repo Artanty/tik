@@ -1,14 +1,13 @@
 // app2/src/app/components/web-component-wrapper.component.ts
-import { 
-  Component, 
-  Input, 
-  ViewChild, 
-  ViewContainerRef, 
-  AfterViewInit, 
-  OnChanges, 
+import {
+  Component,
+  Input,
+  ViewChild,
+  ViewContainerRef,
+  AfterViewInit,
+  OnChanges,
   SimpleChanges,
-  Injector,
-  ComponentFactoryResolver
+  Injector
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -22,14 +21,13 @@ export class WebComponentWrapperComponent implements AfterViewInit, OnChanges {
   @Input() componentName!: string;
   @Input() inputs?: Record<string, any>;
   @Input() outputs?: Record<string, (event: any) => void>;
-  
+
   @ViewChild('container', { read: ViewContainerRef, static: true })
   viewContainerRef!: ViewContainerRef;
 
   private element: HTMLElement | null = null;
 
   constructor(
-    private componentFactoryResolver: ComponentFactoryResolver,
     private injector: Injector
   ) {}
 
