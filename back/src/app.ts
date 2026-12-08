@@ -87,7 +87,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     }
   }
 
-  // SSE stream (SPEC §3). AUTH_ENABLED=false (dev gate-off): no token lookup,
+  // SSE stream (SPEC §3). PRJ_AUTH_ENABLED=false (dev gate-off): no token lookup,
   // the URL :poolId IS the pool key. Ban gate always applies.
   if (req.method === 'GET' && a === 'sse' && b) {
     const userHandler = authEnabled() ? await authenticate(req) : b;
@@ -185,7 +185,7 @@ async function authCtx(req: IncomingMessage): Promise<Ctx> {
   return { body, headers: req.headers, origin: getOrigin(req), userHandler };
 }
 
-/** Bearer + x-web-host-url gate; turned off with AUTH_ENABLED=false (temporary dev mode). */
+/** Bearer + x-web-host-url gate; turned off with PRJ_AUTH_ENABLED=false (temporary dev mode). */
 const authEnabled = (): boolean => process.env.PRJ_AUTH_ENABLED !== 'false';
 
 const server = createServer((req, res) => {

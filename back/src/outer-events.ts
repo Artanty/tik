@@ -53,6 +53,11 @@ export async function getEventsState(ctx: Ctx): Promise<unknown> {
     const itemKeyPrefix = String(ctx.body.projectId).split('@')[0];
     poolManager.updateConfigItem(ctx.userHandler, itemKeyPrefix, outerData.data.data);
 
+    const selfKey =
+      process.env.NAMESPACE && process.env.PROJECT_ID && !process.env.PROJECT_ID.includes('@')
+        ? `${process.env.PROJECT_ID}@${process.env.NAMESPACE}`
+        : (process.env.PROJECT_ID ?? 'tik@back');
+
     return {
       data: {
         success: true,
@@ -60,7 +65,7 @@ export async function getEventsState(ctx: Ctx): Promise<unknown> {
       },
       debug: {
         'doro@back': outerData.data.data,
-        [`${process.env.PRJ_PROJECT_NAME}@${process.env.NAMESPACE}`]: {
+        [selfKey]: {
           request: {
             targetProjectId: ctx.body.projectId,
             backendUrlForRequest,
