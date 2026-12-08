@@ -12,7 +12,8 @@ tik's code knows only the slot call (`mountBackendFeatures` via the raw-http fea
 shim in src/app.ts). WHICH features run is decided by env rows — loader v4 vendored at
 back/features/loader.js (the ONLY vendored feat file; modules are fetched from FEAT_URL
 at boot). Current rows (back/.env.example): FEAT_URL + FEAT_GET_UPDATES_SLOT=route
-(+ optional FEAT_GET_UPDATES_VERSION=v2 pin). Required envs are validated against the
+(+ optional FEAT_GET_UPDATES_VERSION=v2 pin), plus dormant references for
+FEAT_STAT_EVENT_SLOT=init (stat v2) and FEAT_OPENAPI_SLOT=route (openapi v2). Required envs are validated against the
 feat host's /catalog.json before mounting (missing rows → feature skipped, boot clean).
 
 seer MCP transport errors (ENOTFOUND/EAI_AGAIN/timeout) are transient
