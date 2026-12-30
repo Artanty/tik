@@ -10,6 +10,7 @@ import { saveTempSave, saveTempCheck } from './storage';
 import { responseLog } from './response-log';
 import { pullJobs, startWorker, getWorkerStatus } from './worker';
 
+
 loadEnv();
 const PORT = Number(process.env.HST_PORT) || 3000;
 
