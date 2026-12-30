@@ -8,6 +8,7 @@ import { authenticate } from './auth';
 import { getEventsState, updateEventsState, type Ctx } from './outer-events';
 import { saveTempSave, saveTempCheck } from './storage';
 import { responseLog } from './response-log';
+import { pullJobs, startWorker, getWorkerStatus } from './worker';
 
 loadEnv();
 const PORT = Number(process.env.HST_PORT) || 3000;
@@ -282,6 +283,31 @@ addRoute('DELETE', '/admin/bans/:fingerprint', documented(
   { responses: { 200: { success: true } } },
 ));
 
+// ── worker (repeat-actions, pull-model from the owning back) ──
+
+addRoute('GET', '/jobs/status', documented(
+  'worker jobs status',
+  'Return the pulled repeat-jobs with next/last run timestamps and last results. Optional ?id= filters a single job (safe web UI proxy reads this).',
+  (req, res) => {
+    const url = new URL(req.url ?? '/', 'http://local');
+    sendJson(res, 200, getWorkerStatus(url.searchParams.get('id') ?? undefined));
+  },
+  { responses: { 200: { jobs: [], lastPullAt: '2026-12-30T00:00:00.000Z', lastPullError: null, timerRunning: true } } },
+));
+
+addRoute('POST', '/admin/jobs/sync', documented(
+  'force worker jobs pull',
+  'Trigger an immediate pull of the repeat-job list from the owning back (PRJ_JOBS_BACK_URL), bypassing the heartbeat.',
+  async (_req, res) => {
+    try {
+      sendJson(res, 200, { success: true, ...(await pullJobs()) });
+    } catch (error: any) {
+      sendJson(res, 500, { success: false, error: error.message });
+    }
+  },
+  { responses: { 200: { success: true, pulled: 1 }, 500: { success: false, error: 'PRJ_JOBS_BACK_URL is not configured' } } },
+));
+
 addRoute('GET', '/health', documented(
   'health and pools status',
   'Return global timer state, active pool count, total SSE connections, and per-pool details.',
@@ -422,6 +448,7 @@ const server = createServer((req, res) => {
 
 server.listen(PORT, () => {
   dd(`Server running on port ${PORT}`);
+  startWorker(); // repeat-actions: second global timer, pull-model
   setInterval(() => {
     const cleaned = poolManager.cleanupInactivePools();
     if (cleaned > 0) dd(`Cleaned up ${cleaned} inactive pools`);
