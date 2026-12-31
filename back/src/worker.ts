@@ -1,4 +1,4 @@
-import { attachApiToken } from './key-client';
+import { attachApiToken, projectId } from './key-client';
 import { dd } from './lib';
 import { responseLog } from './response-log';
 
@@ -61,7 +61,7 @@ export async function pullJobs(): Promise<{ pulled: number }> {
     headers: {
       'Content-Type': 'application/json',
       'X-Api-Key': token,
-      'X-Requester-Project': process.env.PROJECT_ID ?? '',
+      'X-Requester-Project': projectId(), // canonical tik@back form — key@back tokens are keyed on it
       'X-Requester-Url': backendOrigin(),
     },
     body: JSON.stringify({}),
