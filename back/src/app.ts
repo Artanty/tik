@@ -12,6 +12,7 @@ import { pullJobs, startWorker, getWorkerStatus } from './worker';
 
 
 
+
 loadEnv();
 const PORT = Number(process.env.HST_PORT) || 3000;
 
