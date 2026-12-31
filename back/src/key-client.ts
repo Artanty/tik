@@ -22,13 +22,21 @@ export async function attachApiToken(
   if (!process.env.PRJ_BASE_KEY) missingEnvVars.push('PRJ_BASE_KEY');
   if (missingEnvVars.length) throw new Error(`Missing environment variables: ${missingEnvVars.join(', ')}`);
 
+  // key@back keys on '<name>@<namespace>' (e.g. tik@back). Deployed .env rows carry
+  // the bare name (deploy_v2 writes PROJECT_ID=<repo> + NAMESPACE=back) — compose,
+  // unless PROJECT_ID already carries the namespace (local dev .env does).
+  const rawProjectId = process.env.PROJECT_ID ?? '';
+  const projectId = rawProjectId.includes('@')
+    ? rawProjectId
+    : `${rawProjectId}@${process.env.NAMESPACE ?? 'back'}`;
+
   dd('attachToken START for: ' + targetProject);
   try {
     const response = await fetch(`${process.env.KEY_BACK_URL}/get-token`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Project-Id': process.env.PROJECT_ID ?? '', // e.g. 'tik@back'
+        'X-Project-Id': projectId,
         'X-Project-Domain-Name': requesterUrl,
         'X-Api-Key': process.env.PRJ_BASE_KEY ?? '',
       },
